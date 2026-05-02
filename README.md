@@ -1,36 +1,143 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Leviathan Lens
 
-## Getting Started
+Leviathan Lens is a friction simulator for human systems. It stress-tests a policy or process through different human personas, exposes hidden burdens, and generates a practical redesign report.
 
-First, run the development server:
+Built for the LEVIATHAN Hackathon.
+
+## One-sentence pitch
+
+Leviathan Lens stress-tests a policy or process through different human personas, exposes hidden friction, and generates a practical redesign report.
+
+## Challenge fit
+
+LEVIATHAN asks builders to rebuild, optimize, or represent a human system and to document the AI workflow used to build it. This project fits by representing a university extension-and-appeal process as a human system made of students, tutors, staff discretion, evidence norms, deadlines, and accessibility routing.
+
+The app is not a chatbot. Its core is a deterministic policy stress test and redesign packet.
+
+## Features
+
+- One-click judge demo
+- Two seeded human systems with editable policy text
+- 8 realistic personas with different constraints
+- Deterministic friction scoring across clarity, agency, time burden, hidden knowledge burden, and exclusion risk
+- Heuristic process-step inference for pasted policies, with optional AI-assisted step inference when a provider key exists
+- Process-level friction map
+- Persona outcome cards
+- Ranked redesign suggestions
+- Copyable and downloadable Markdown report
+- Workflow page plus root AI workflow documentation
+- Demo mode that works without any API key
+
+## Stack choice
+
+This repo uses `Next.js App Router + TypeScript + Tailwind + Vitest`.
+
+Why this stack:
+
+- `Next.js` matched the binding spec in `FORGE_output.md`
+- `TypeScript` kept the scoring model and report structures explicit
+- `Tailwind` made it fast to ship a polished UI without a heavy component dependency
+- `Vitest` was the quickest low-friction option for deterministic logic tests
+- No database or auth kept the demo reliable and easy to run locally
+
+## How it works
+
+1. Load a policy or paste your own.
+2. Convert it into the seeded process-step model.
+3. Run eight personas through each step.
+4. Score friction deterministically.
+5. Surface the highest-risk personas and steps.
+6. Rank redesign suggestions.
+7. Export a System Mirror Report.
+
+## Deterministic engine
+
+The numeric scores always come from `src/lib/scoring.ts`.
+
+Per-category scoring:
+
+```ts
+categoryScore = clamp((stepBaseCost * (1 + personaSensitivity)) * 10, 0, 100)
+```
+
+Overall friction:
+
+```ts
+overallFriction =
+  clarity * 0.20 +
+  agency * 0.20 +
+  timeBurden * 0.20 +
+  hiddenKnowledgeBurden * 0.25 +
+  exclusionRisk * 0.15
+```
+
+Runtime AI is optional and does not control numeric scoring.
+
+## Local setup
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+## Environment variables
+
+Optional only:
+
+```bash
+AI_PROVIDER=
+GEMINI_API=
+GEMINI_MODEL=gemini-2.0-flash
+OPENAI_API=
+OPENAI_MODEL=gpt-5-mini
+```
+
+No key is required. If missing, the app stays in deterministic demo mode.
+
+If both providers are configured, Gemini is used by default. Set `AI_PROVIDER=openai` if a judge wants to force the OpenAI path instead.
+
+## Scripts
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run typecheck
+npm test
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 3-minute demo path
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Open the homepage.
+2. Click `Run the extension policy demo`.
+3. Scroll to the policy editor and click `Stress-test this system`.
+4. Show the overall friction score and the friction map.
+5. Open a few persona cards.
+6. Show the redesign priorities.
+7. Copy or download the Markdown report.
+8. Open `/workflow` and point to the AI workflow stages.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Important files
 
-## Learn More
+- `src/app/page.tsx` - main experience
+- `src/lib/scoring.ts` - deterministic scoring formulas
+- `src/lib/simulation.ts` - report generation
+- `src/lib/report.ts` - Markdown export
+- `src/data/*` - seeded policy, personas, workflow stages, fallback analysis
+- `AI_WORKFLOW.md` - full build workflow
+- `workflow/*.md` - concise artifact summaries
 
-To learn more about Next.js, take a look at the following resources:
+## Limitations
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- The demo focuses on one fictional university policy
+- Custom pasted policies are inferred into a finite process-step vocabulary rather than a full legal or policy ontology
+- The simulator surfaces likely friction, not objective truth or advice
+- Live AI enrichment is intentionally optional so the demo remains stable
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Future improvements
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Support stronger custom-policy parsing
+- Add before/after rewrite comparison mode
+- Add a printable PDF export
