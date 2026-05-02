@@ -51,6 +51,13 @@ export function PersonaImpactSnapshot({ personas, results }: PersonaImpactSnapsh
         </p>
       </div>
 
+      <div className="hidden grid-cols-[12rem_13rem_5rem_minmax(0,1fr)] gap-3 px-4 text-xs tracking-[0.18em] text-[#98857a] uppercase lg:grid">
+        <p>Persona</p>
+        <p>Main burden</p>
+        <p>Score</p>
+        <p>Why</p>
+      </div>
+
       <div className="space-y-3">
         {ranked.map((result) => {
           const persona = personas.find((entry) => entry.id === result.personaId);
@@ -58,7 +65,7 @@ export function PersonaImpactSnapshot({ personas, results }: PersonaImpactSnapsh
           return (
             <div
               key={result.id}
-              className="grid gap-3 rounded-[20px] border border-[#3a2f2b] bg-[#181413] px-4 py-4 lg:grid-cols-[12rem_14rem_6rem_minmax(0,1fr)] lg:items-center"
+              className="grid gap-3 rounded-[20px] border border-[#3a2f2b] bg-[#181413] px-4 py-4 lg:grid-cols-[12rem_13rem_5rem_minmax(0,1fr)] lg:items-center"
             >
               <p className="text-sm font-semibold text-[#fff5ea]">{persona?.name ?? result.personaId}</p>
               <p className="text-sm text-[#e4d2c4]">{topBurden.label}</p>

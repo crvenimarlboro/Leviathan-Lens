@@ -108,13 +108,13 @@ export default function Home() {
       <Section className="space-y-8 py-8 md:py-12" id="demo">
         <div className="max-w-3xl space-y-4">
           <p className="section-kicker">Judge demo</p>
-          <h2 className="text-4xl font-semibold tracking-[-0.03em] text-[#fff5ea]">
+          <h2 className="section-title text-4xl font-semibold tracking-[-0.03em] text-[#fff5ea]">
             Put a policy under pressure and see who pays the hidden cost.
           </h2>
           <p className="text-sm leading-7 text-[#c4b0a2]">
-            The seeded extension flow is still the fastest live demo, but the app also includes a
-            hardship-fund system and supports custom pasted policies. Scores are computed locally
-            with deterministic logic, and the narrative layer is AI-assisted.
+            Start with a seeded system for the fastest live run, or paste your own process text.
+            The app builds the route locally, scores burden deterministically, and then uses AI to
+            write the visible explanation and repair language.
           </p>
         </div>
         <PolicyInputPanel
@@ -130,7 +130,7 @@ export default function Home() {
       <Section className="space-y-8 py-10 md:py-16" id="personas">
         <div className="max-w-3xl space-y-4">
           <p className="section-kicker">Persona deck</p>
-          <h2 className="text-4xl font-semibold tracking-[-0.03em] text-[#fff5ea]">
+          <h2 className="section-title text-4xl font-semibold tracking-[-0.03em] text-[#fff5ea]">
             Eight ways the same rule can break differently.
           </h2>
           <p className="text-sm leading-7 text-[#c4b0a2]">

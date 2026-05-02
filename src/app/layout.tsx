@@ -18,7 +18,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Leviathan Lens",
-  description: "A friction simulator for human systems built for the LEVIATHAN Hackathon.",
+  description:
+    "Stress-test policies through human personas, expose hidden burden, and generate a repair brief for the LEVIATHAN Hackathon.",
 };
 
 export default function RootLayout({

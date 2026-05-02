@@ -9,32 +9,33 @@ interface HeroProps {
 
 const principles = [
   {
-    label: "What it does",
-    value: "Turns policy text into a human-system stress test.",
+    label: "Input",
+    value: "Any policy, process, or decision route with real constraints.",
   },
   {
-    label: "What stays fixed",
-    value: "Scores are computed locally; the narrative layer is AI-assisted.",
+    label: "Method",
+    value: "Deterministic burden scoring plus AI-written narrative explanation.",
   },
   {
-    label: "What judges see",
-    value: "Persona outcomes, friction trail, and repair priorities in one pass.",
+    label: "Output",
+    value: "Persona outcomes, friction trail, and a visible repair brief.",
   },
 ];
 
 export function Hero({ onRunDemo }: HeroProps) {
   return (
     <div className="border-b border-[#2f2522]">
-      <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-16 md:px-8 lg:grid-cols-[minmax(0,1fr)_24rem] xl:px-10 xl:py-20">
-        <div className="motion-fade-up space-y-8">
-          <div className="space-y-5">
+      <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-14 md:px-8 lg:grid-cols-[minmax(0,1fr)_25rem] xl:px-10 xl:py-18">
+        <div className="motion-fade-up space-y-10">
+          <div className="space-y-6">
             <p className="section-kicker">Policy stress test for human systems</p>
-            <h1 className="max-w-5xl text-[3rem] font-semibold leading-[0.96] tracking-[-0.05em] text-[#fff5ea] md:text-[4.8rem]">
+            <h1 className="section-title max-w-5xl text-[3rem] font-semibold leading-[0.95] tracking-[-0.055em] text-[#fff5ea] md:text-[5rem]">
               A policy can sound fair and still break people in practice.
             </h1>
-            <p className="max-w-2xl text-lg leading-8 text-[#c7b3a4]">
-              Leviathan Lens maps the process, measures hidden burden, and turns the result into a
-              clear report judges can read quickly without depending on a fragile live AI workflow.
+            <p className="max-w-3xl text-lg leading-8 text-[#c7b3a4]">
+              Leviathan Lens turns policy text into a process map, runs fixed personas through the
+              same route, scores the burden locally, and lets Gemini write the visible explanation
+              on top. The result is a fast, judge-friendly way to show where a human system fails.
             </p>
           </div>
 
@@ -49,28 +50,41 @@ export function Hero({ onRunDemo }: HeroProps) {
             </Link>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-3">
-            {principles.map((item) => (
-              <div
-                key={item.label}
-                className="motion-card rounded-[24px] border border-[#3a2f2b] bg-[#171312]/88 p-5"
-              >
-                <p className="section-kicker">{item.label}</p>
-                <p className="mt-3 text-lg font-semibold leading-7 text-[#fff5ea]">{item.value}</p>
+          <div className="grid gap-4 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+            <div className="rounded-[28px] border border-[#3a2f2b] bg-[#181413]/86 p-6">
+              <div className="grid gap-4 md:grid-cols-3">
+                {principles.map((item) => (
+                  <div key={item.label} className="space-y-2">
+                    <p className="section-kicker">{item.label}</p>
+                    <p className="text-base font-semibold leading-7 text-[#fff5ea]">{item.value}</p>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+            <div className="rounded-[28px] border border-[#5d463d] bg-[#201614] p-6">
+              <p className="section-kicker">Why it lands fast</p>
+              <ul className="mt-4 space-y-4 text-sm leading-7 text-[#d8c3b4]">
+                <li>One-click sample systems already in the repo.</li>
+                <li>Scores do not depend on live AI or hidden prompts.</li>
+                <li>Every run ends in persona evidence and repair priorities.</li>
+              </ul>
+            </div>
           </div>
         </div>
 
         <Card className="motion-fade-up motion-delay-2 h-fit space-y-5 p-6" tone="dark">
-          <div>
+          <div className="space-y-3">
             <p className="section-kicker">3-minute demo path</p>
-            <h2 className="mt-3 text-2xl font-semibold text-[#fff5ea]">
+            <h2 className="section-title text-2xl font-semibold text-[#fff5ea]">
               One policy, eight personas, one visible repair brief
             </h2>
+            <p className="text-sm leading-7 text-[#c7b3a4]">
+              Use the opaque course-extension policy first, then flip to the better system to show
+              how design decisions change burden.
+            </p>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             {[
               "Load a sample policy or paste your own.",
               "Run the same process through unequal human constraints.",
@@ -84,6 +98,13 @@ export function Hero({ onRunDemo }: HeroProps) {
                 <p className="text-sm leading-7 text-[#cbb8aa]">{item}</p>
               </div>
             ))}
+          </div>
+          <div className="rounded-[20px] border border-[#3a2f2b] bg-[#181413] p-4">
+            <p className="data-label">Submission fit</p>
+            <p className="mt-3 text-sm leading-7 text-[#cbb8aa]">
+              The app is not a generic chatbot. It shows a visible AI workflow and keeps the main
+              scoring path deterministic, inspectable, and demo-safe.
+            </p>
           </div>
         </Card>
       </div>

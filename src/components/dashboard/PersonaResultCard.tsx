@@ -23,18 +23,18 @@ export function PersonaResultCard({ persona, result }: PersonaResultCardProps) {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-[20px] border border-[#3a2f2b] bg-[#181413] p-4">
-          <p className="text-xs tracking-[0.18em] text-[#98857a] uppercase">Hidden knowledge</p>
+        <div className="rounded-[18px] border border-[#3a2f2b] bg-[#181413] p-4">
+          <p className="data-label">Hidden knowledge</p>
           <p className="mt-2 text-3xl font-semibold text-[#fff5ea]">
             {result.scores.hiddenKnowledgeBurden}
           </p>
         </div>
-        <div className="rounded-[20px] border border-[#3a2f2b] bg-[#181413] p-4">
-          <p className="text-xs tracking-[0.18em] text-[#98857a] uppercase">Time pressure</p>
+        <div className="rounded-[18px] border border-[#3a2f2b] bg-[#181413] p-4">
+          <p className="data-label">Time pressure</p>
           <p className="mt-2 text-3xl font-semibold text-[#fff5ea]">{result.scores.timeBurden}</p>
         </div>
-        <div className="rounded-[20px] border border-[#3a2f2b] bg-[#181413] p-4">
-          <p className="text-xs tracking-[0.18em] text-[#98857a] uppercase">Exclusion risk</p>
+        <div className="rounded-[18px] border border-[#3a2f2b] bg-[#181413] p-4">
+          <p className="data-label">Exclusion risk</p>
           <p className="mt-2 text-3xl font-semibold text-[#fff5ea]">{result.scores.exclusionRisk}</p>
         </div>
       </div>

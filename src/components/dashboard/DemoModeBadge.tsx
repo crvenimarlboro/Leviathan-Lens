@@ -16,7 +16,7 @@ export function DemoModeBadge({ report, isEnriching = false }: DemoModeBadgeProp
   }
 
   if (report.aiNarrativeComplete && report.aiProvider === "gemini") {
-    return <Badge tone="success">Scores computed locally · Narrative AI-assisted</Badge>;
+    return <Badge tone="success">Scores computed locally - Narrative AI-assisted</Badge>;
   }
 
   return <Badge tone="success">Deterministic scores + AI-assisted narrative</Badge>;

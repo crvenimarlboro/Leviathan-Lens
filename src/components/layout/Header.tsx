@@ -12,7 +12,7 @@ export function Header() {
           </div>
           <div>
             <p className="text-sm font-semibold tracking-[0.2em] text-[#e6ad92] uppercase">Leviathan Lens</p>
-            <p className="text-xs text-[#a89384]">A policy stress test for human systems</p>
+            <p className="text-xs text-[#a89384]">Policy stress test for human systems</p>
           </div>
         </Link>
         <nav className="hidden items-center gap-6 text-sm text-[#c9b3a5] md:flex">
@@ -28,7 +28,10 @@ export function Header() {
           <Link href="/workflow" className="hover:text-[#fff4e8]">
             AI workflow
           </Link>
-          <Link href="/report" className="hover:text-[#fff4e8]">
+          <Link
+            href="/report"
+            className="rounded-full border border-[#453631] px-4 py-2 text-[#f2e5d9] transition-colors hover:border-[#6a4739] hover:bg-[#221b19]"
+          >
             Sample export
           </Link>
         </nav>

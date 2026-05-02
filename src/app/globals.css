@@ -11,6 +11,10 @@
   --muted: #bdaea1;
   --accent: #d86d44;
   --accent-soft: rgba(216, 109, 68, 0.14);
+  --accent-strong: #eb8a61;
+  --success: #6fa179;
+  --warning: #d69b49;
+  --critical: #df7669;
 }
 
 @theme inline {
@@ -26,8 +30,9 @@ html {
 
 body {
   background:
-    radial-gradient(circle at top left, rgba(216, 109, 68, 0.1), transparent 18%),
-    linear-gradient(180deg, #171211 0%, #120f0f 40%, #0f0d0c 100%);
+    radial-gradient(circle at top left, rgba(216, 109, 68, 0.11), transparent 18%),
+    radial-gradient(circle at top right, rgba(120, 57, 35, 0.12), transparent 22%),
+    linear-gradient(180deg, #171211 0%, #120f0f 38%, #0f0d0c 100%);
   color: var(--foreground);
   font-family: var(--font-geist-sans), sans-serif;
   min-height: 100vh;
@@ -105,6 +110,30 @@ body {
   text-transform: uppercase;
 }
 
+.section-title {
+  text-wrap: balance;
+}
+
+.section-copy {
+  color: #c7b3a4;
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+
+.data-label {
+  color: #98857a;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.editor-surface {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 24%),
+    #141111;
+}
+
 .eyebrow-rule {
   display: inline-flex;
   align-items: center;
@@ -120,6 +149,12 @@ body {
 
 .surface-rule {
   border-top: 1px solid rgba(216, 109, 68, 0.2);
+}
+
+.surface-panel {
+  border: 1px solid rgba(71, 57, 51, 0.88);
+  background: rgba(29, 25, 24, 0.94);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.24);
 }
 
 .print-page {

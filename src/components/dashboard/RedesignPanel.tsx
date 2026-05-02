@@ -20,22 +20,22 @@ export function RedesignPanel({ suggestions, personas }: RedesignPanelProps) {
               <p className="mt-3 text-sm leading-7 text-[#c4b0a2]">{suggestion.rationale}</p>
             </div>
             <div className="rounded-[20px] border border-[#453631] bg-[#151211] px-4 py-3 text-right">
-              <p className="text-xs text-[#978478]">Priority score</p>
+              <p className="data-label">Priority score</p>
               <p className="mt-2 text-3xl font-semibold text-[#fff5ea]">{suggestion.priorityScore}</p>
             </div>
           </div>
 
           <div className="grid gap-4 lg:grid-cols-[1fr_1fr_0.85fr]">
             <div className="rounded-[20px] border border-[#3a2f2b] bg-[#181413] p-5">
-              <p className="text-sm font-semibold text-[#fff5ea]">Before</p>
+              <p className="data-label">Before</p>
               <p className="mt-3 text-sm leading-7 text-[#cab7a9]">{suggestion.before}</p>
             </div>
             <div className="rounded-[20px] border border-[#3a2f2b] bg-[#181413] p-5">
-              <p className="text-sm font-semibold text-[#fff5ea]">After</p>
+              <p className="data-label">After</p>
               <p className="mt-3 text-sm leading-7 text-[#e4d2c4]">{suggestion.after}</p>
             </div>
             <div className="space-y-3 rounded-[20px] border border-[#3a2f2b] bg-[#181413] p-5">
-              <p className="text-sm font-semibold text-[#fff5ea]">Affected personas</p>
+              <p className="data-label">Affected personas</p>
               <div className="flex flex-wrap gap-2">
                 {suggestion.affectedPersonaIds.map((personaId) => {
                   const persona = personas.find((entry) => entry.id === personaId);

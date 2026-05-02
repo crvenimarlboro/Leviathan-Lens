@@ -9,9 +9,9 @@ export function ProcessStepList({ steps, columns = 1 }: ProcessStepListProps) {
   return (
     <ol className={columns === 2 ? "grid gap-3 md:grid-cols-2" : "space-y-2"}>
       {steps.map((step) => (
-        <li key={step.id} className="rounded-[20px] border border-[#3a2f2b] bg-[#181413] p-3">
+        <li key={step.id} className="rounded-[20px] border border-[#3a2f2b] bg-[#181413] p-3.5">
           <div className="flex items-start gap-3">
-            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#55443d] text-xs font-semibold text-[#fff5ea]">
+            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#55443d] bg-[#221916] text-xs font-semibold text-[#fff5ea]">
               {step.order}
             </div>
             <div className="min-w-0">

@@ -67,6 +67,15 @@ export function ReportPreview({ markdown, report }: ReportPreviewProps) {
           </div>
 
           <div className="rounded-[24px] border border-[#3a2f2b] bg-[#181413] p-5">
+            <p className="data-label">Export contains</p>
+            <ul className="mt-4 space-y-2 text-sm leading-7 text-[#c4b0a2]">
+              <li>Overall friction and burden breakdown</li>
+              <li>Top risk personas and policy steps</li>
+              <li>AI-written summary plus repair priorities</li>
+            </ul>
+          </div>
+
+          <div className="rounded-[24px] border border-[#3a2f2b] bg-[#181413] p-5">
             <div className="flex items-center justify-between">
               <h4 className="text-lg font-semibold text-[#fff5ea]">Student checklist</h4>
               <Badge tone="success">Immediate</Badge>

@@ -20,9 +20,9 @@ export function Footer() {
           <Link href="/report" className="block hover:text-[#fff3e8]">
             Open the sample report
           </Link>
-          <a href="/api/export" className="block hover:text-[#fff3e8]">
-            Download Markdown export
-          </a>
+          <p className="text-xs uppercase tracking-[0.18em] text-[#8f7b70]">
+            Deterministic scoring, AI-written narrative layer
+          </p>
         </div>
       </Section>
     </footer>

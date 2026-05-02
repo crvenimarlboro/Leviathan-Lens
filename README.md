@@ -43,12 +43,13 @@ Why this stack:
 ## How it works
 
 1. Load a policy or paste your own.
-2. Convert it into the seeded process-step model.
+2. Infer a process map from the policy text.
 3. Run eight personas through each step.
 4. Score friction deterministically.
 5. Surface the highest-risk personas and steps.
 6. Rank redesign suggestions.
-7. Export a System Mirror Report.
+7. Ask Gemini or OpenAI to write the visible narrative layer on top of the scored structure.
+8. Export a System Mirror Report.
 
 ## Deterministic engine
 
@@ -57,7 +58,8 @@ The numeric scores always come from `src/lib/scoring.ts`.
 Per-category scoring:
 
 ```ts
-categoryScore = clamp((stepBaseCost * (1 + personaSensitivity)) * 10, 0, 100)
+const sensitivityFactor = 0.7 + personaSensitivity * 0.25;
+categoryScore = clamp((stepBaseCost / 5) * 100 * sensitivityFactor, 0, 100);
 ```
 
 Overall friction:
@@ -111,7 +113,7 @@ npm run build
 ## 3-minute demo path
 
 1. Open the homepage.
-2. Click `Run the extension policy demo`.
+2. Click `Run the live case`.
 3. Scroll to the policy editor and click `Stress-test this system`.
 4. Show the overall friction score and the friction map.
 5. Open a few persona cards.
@@ -131,7 +133,6 @@ npm run build
 
 ## Limitations
 
-- The demo focuses on one fictional university policy
 - Custom pasted policies are inferred into a finite process-step vocabulary rather than a full legal or policy ontology
 - The simulator surfaces likely friction, not objective truth or advice
 - Live AI enrichment is intentionally optional so the demo remains stable
